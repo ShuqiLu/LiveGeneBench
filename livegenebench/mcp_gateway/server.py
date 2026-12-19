@@ -138,9 +138,15 @@ def compile_denylist_policy(denylist_path: Path | None) -> tuple[Policy, dict]:
 def resolve_proxy(explicit_proxy: str | None = None) -> str | None:
     if explicit_proxy:
         return explicit_proxy
+    from urllib.parse import urlsplit
+
     for k in ("HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy"):
         v = (os.environ.get(k) or "").strip()
-        if v:
+        if not v:
+            continue
+        p = urlsplit(v)
+        # Auto-adopt only clean credential-free http CONNECT proxies from env; ignore incompatible SOCKS/auth proxies
+        if p.scheme == "http" and p.hostname and p.port and not p.username and not p.password and p.path in ("", "/"):
             return v
     return None
 

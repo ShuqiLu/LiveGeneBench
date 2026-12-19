@@ -52,8 +52,11 @@ class Network:
     def __init__(self,proxy=None,url_guard=None):
         if proxy:
             p=urlsplit(proxy)
-            if p.scheme!='http' or p.hostname not in ('127.0.0.1','::1') or not p.port or p.username or p.password or p.query or p.fragment or p.path not in ('','/'):
-                raise ValueError('only_operator_loopback_connect_proxy_supported')
+            if p.hostname=='localhost' and p.port:
+                proxy=f"{p.scheme}://127.0.0.1:{p.port}"
+                p=urlsplit(proxy)
+            if p.scheme!='http' or not p.hostname or not p.port or p.username or p.password or p.query or p.fragment or p.path not in ('','/'):
+                raise ValueError('only_http_connect_proxy_without_credentials_supported')
         self.proxy=proxy;self.url_guard=url_guard
     def __call__(self,url):
         url=clean_url(url)
