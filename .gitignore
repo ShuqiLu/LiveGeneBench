@@ -1,0 +1,28 @@
+# Python build / cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Downloaded large datasets & unlocked private evaluation files (NEVER commit)
+local_data/
+hf_upload_bundle/
+private_eval/
+private_eval_unlocked/
+runs/
+outputs/
+*.task_gwas.tsv.gz
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
