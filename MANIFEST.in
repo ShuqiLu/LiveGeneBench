@@ -1,0 +1,2 @@
+include LICENSE README.md CONTRIBUTING.md CITATION.cff CHANGELOG.md
+recursive-include benchmark/v2.3 *
