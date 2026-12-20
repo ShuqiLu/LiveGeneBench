@@ -875,3 +875,33 @@ h2{letter-spacing:-.038em;line-height:1.12;font-weight:505}
  .breakdown .switch button{font-size:12px;padding-inline:8px}
  .contribute .btn{font-size:13px;padding-inline:10px}
 }
+
+/* Published panels and full-size reader */
+#findings .switch{background:#e5edf9}
+#findings .switch button{font-size:14px;height:38px}
+#figures article{position:relative}
+#figures h3{font-size:clamp(23px,2vw,30px)}
+#figures p{margin:13px 0 24px;min-height:0}
+.paper-figure{display:flex;flex-direction:column;width:100%;flex:1;align-items:center;cursor:zoom-in}
+.paper-figure img{width:100%;height:auto;aspect-ratio:1.14;object-fit:contain;margin-block:auto}
+.paper-figure span,#figures a{display:flex;align-items:center;height:30px;font-size:14px;gap:8px}
+.paper-figure span{width:100%;padding-top:24px;margin-top:22px;border-top:1px solid var(--hair);box-sizing:content-box;font-weight:540;color:var(--secondary)}
+.paper-figure:hover span{color:var(--blue)}
+.paper-figure svg{width:16px;height:16px}
+#figures a{align-self:flex-end;padding:0;margin-top:-30px;position:relative}
+dialog.figure-dialog{width:min(1000px,100% - 24px);max-height:94dvh;border-radius:20px}
+.figure-dialog .dialoghead{padding:12px 20px}
+.figure-dialog .dialoghead h3{font-size:22px}
+.figure-dialog #dialog-content{padding:0 20px 14px}
+.figure-scroll{max-height:calc(94dvh - 142px);overflow:auto;overscroll-behavior:contain}
+.figure-scroll img{width:auto;height:auto;max-width:100%;max-height:calc(94dvh - 142px);margin:auto}
+.figure-scroll.zoomed img{width:100%;min-width:1100px;max-height:none;max-width:none}
+.figure-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 0 0}
+.figure-actions .link{min-height:36px}
+@media(max-width:760px){
+ #findings .switch button{font-size:13px;padding:0 14px;height:35px}
+ .paper-figure img{aspect-ratio:auto}
+ .paper-figure span{padding-top:14px;margin-top:18px}
+ .paper-figure span,#figures a,.figure-actions .link{font-size:13px;gap:5px}
+ .figure-dialog #dialog-content{padding-inline:12px}
+}

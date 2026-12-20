@@ -38,6 +38,7 @@
   <symbol id="details" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10.8v5m0-8.3v.4" stroke-width="2"/></symbol>
   <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1.5"/></symbol>
   <symbol id="ok" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
   <symbol id="share" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.4l3-3A5 5 0 0 0 13.4 3.3L11.7 5M14 11a5 5 0 0 0-7.5-.4l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></symbol>
   <symbol id="book" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h5"/></symbol>
   <symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8.5" ry="3"/><path d="M3.5 5v14a8.5 3 0 0 0 17 0V5M3.5 12a8.5 3 0 0 0 17 0"/></symbol>
@@ -231,8 +232,53 @@
   </section>
   <section id="findings" class="band" aria-labelledby="fh">
     <div class="wrap">
-      <div class="eyebrow">Inside the paper</div><h2 id="fh">What the scores reveal</h2>
-      <div class="insights">
+      <div class="eyebrow">Inside the paper</div>
+      <div class="bar">
+        <h2 id="fh">What the scores reveal</h2>
+        <div class="switch" role="group" aria-label="Findings view">
+          <button data-findings="figures" aria-pressed="true">Paper figures</button>
+          <button data-findings="charts" aria-pressed="false">Interactive charts</button>
+        </div>
+      </div>
+      <div class="insights" id="figures">
+        <article>
+          <h3>Tools improve top-ten hit rates</h3>
+          <p>With tools, all 16 systems included a correct gene or DNA region in their top ten more often. GPT-6.3-Astra’s Hit@10 rose from 55.6% to 59.3%.</p>
+          <button class="paper-figure" data-panel="3A" aria-label="Enlarge Figure 3A" aria-haspopup="dialog">
+            <img loading="lazy" decoding="async" src="assets/figures/fig-3a.png" width="1265" height="1054" alt="Open-discovery Hit@10 with and without tools for all 16 systems. Each line connects the two results for one system.">
+            <span>Figure 3A <svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </button>
+          <a class="link" href="LiveGeneBench.pdf#page=11" target="_blank" rel="noopener">See page 11 <svg aria-hidden="true"><use href="#external"/></svg></a>
+        </article>
+        <article>
+          <h3>A strong ranking can hide a weak explanation</h3>
+          <p>Gemini-4-Neon cleared the ranking threshold on 44 of 65 tasks. Its explanation fell short on 17 of those, leaving 27 passes.</p>
+          <button class="paper-figure" data-panel="6A" aria-label="Enlarge Figure 6A" aria-haspopup="dialog">
+            <img loading="lazy" decoding="async" src="assets/figures/fig-6a.png" width="1395" height="1326" alt="Stacked bars for 16 systems showing passes, ranking misses, weak explanations and missing or invalid submissions.">
+            <span>Figure 6A <svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </button>
+          <a class="link" href="LiveGeneBench.pdf#page=15" target="_blank" rel="noopener">See page 15 <svg aria-hidden="true"><use href="#external"/></svg></a>
+        </article>
+        <article>
+          <h3>Can agents recognize uncertainty?</h3>
+          <p>On the 11 ambiguous pairs, most non-GPT flagship systems scored just 9–27%. Agents had to explain the evidence on both sides and justify withholding judgment.</p>
+          <button class="paper-figure" data-panel="4B" aria-label="Enlarge Figure 4B" aria-haspopup="dialog">
+            <img loading="lazy" decoding="async" src="assets/figures/fig-4b.png" width="1245" height="1245" alt="Accuracy on directional, ambiguous and neutral control pairs for eight systems. The orange bars represent ambiguous pairs.">
+            <span>Figure 4B <svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </button>
+          <a class="link" href="LiveGeneBench.pdf#page=11" target="_blank" rel="noopener">See page 11 <svg aria-hidden="true"><use href="#external"/></svg></a>
+        </article>
+        <article>
+          <h3>Does writing more help?</h3>
+          <p>Systems with the longest outputs scored below several more concise ones. The horizontal axis uses a log scale, and larger circles indicate longer runs.</p>
+          <button class="paper-figure" data-panel="6B" aria-label="Enlarge Figure 6B" aria-haspopup="dialog">
+            <img loading="lazy" decoding="async" src="assets/figures/fig-6b.png" width="1149" height="1281" alt="Joint score versus average output tokens per task. GPT-6.3-Astra had the highest joint score at about 13,100 tokens per task.">
+            <span>Figure 6B <svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </button>
+          <a class="link" href="LiveGeneBench.pdf#page=15" target="_blank" rel="noopener">See page 15 <svg aria-hidden="true"><use href="#external"/></svg></a>
+        </article>
+      </div>
+      <div class="insights" id="charts" hidden>
         <article>
           <h3>Open discovery remains harder</h3>
           <p>GPT-6.3-Astra cleared both thresholds on 8 of 27 discovery tasks and 27 of 38 variant tasks. Each track has its own ranking criterion.</p>

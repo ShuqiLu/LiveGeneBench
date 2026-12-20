@@ -147,3 +147,30 @@ copy.onclick=async()=>{
  copy.setAttribute('aria-label',copied?'Commands copied':'Selected for copying');
 };
 })();
+
+// Original panels from the report. Keep the interactive charts as a separate
+// view because some use different quantities (e.g. Hit@10 vs. joint passes).
+$$('[data-findings]').forEach(button=>button.onclick=()=>{
+ const view=button.dataset.findings;
+ press('findings',view);
+ $$('#findings .insights').forEach(grid=>grid.hidden=grid.id!==view);
+});
+$$('.paper-figure').forEach(button=>button.onclick=()=>{
+ const article=button.closest('article');
+ const image=button.querySelector('img').cloneNode();
+ image.loading='eager';
+ dialog.classList.add('figure-dialog');
+ dialog.addEventListener('close',()=>dialog.classList.remove('figure-dialog'),{once:true});
+ show('Figure '+button.dataset.panel,`<div class="figure-scroll" tabindex="0"></div>
+   <div class="figure-actions"><button class="link" id="zoom-figure" aria-pressed="false">Zoom in</button></div>`);
+ const viewport=content.querySelector('.figure-scroll');
+ viewport.append(image);
+ content.querySelector('.figure-actions').append(article.querySelector('a').cloneNode(true));
+ const zoom=$('#zoom-figure');
+ zoom.onclick=()=>{
+   const enlarged=viewport.classList.toggle('zoomed');
+   zoom.setAttribute('aria-pressed',String(enlarged));
+   zoom.textContent=enlarged?'Fit to screen':'Zoom in';
+   viewport.scrollTo(0,0);
+ };
+});
