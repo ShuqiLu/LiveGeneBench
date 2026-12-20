@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ThreadPoolExecutor, wait as cf_wait
 from datetime import datetime, timezone
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -83,9 +84,15 @@ def compile_denylist_policy(denylist_path: Path | None) -> tuple[Policy, dict]:
     identifiers: set[str] = set()
     skipped = 0
 
+    denylist_sha256: str | None = None
+    denylist_query_count = 0
     if denylist_path and denylist_path.is_file():
-        raw = json.loads(denylist_path.read_text(encoding="utf-8"))
-        for qinfo in raw.get("by_query_id", {}).values():
+        raw_bytes = denylist_path.read_bytes()
+        denylist_sha256 = hashlib.sha256(raw_bytes).hexdigest()
+        raw = json.loads(raw_bytes.decode("utf-8"))
+        by_qid = raw.get("by_query_id", {})
+        denylist_query_count = len(by_qid)
+        for qinfo in by_qid.values():
             for tok in qinfo.get("identifiers", []):
                 if not isinstance(tok, str):
                     continue
@@ -125,7 +132,11 @@ def compile_denylist_policy(denylist_path: Path | None) -> tuple[Policy, dict]:
         identifiers=sorted(identifiers),
     )
     stats = {
+        "policy_version": "v2.3",
         "denylist_loaded": bool(denylist_path and denylist_path.is_file()),
+        "denylist_file": denylist_path.name if (denylist_path and denylist_path.is_file()) else None,
+        "denylist_sha256": denylist_sha256,
+        "denylist_query_count": denylist_query_count,
         "compiled_dois": len(dois),
         "compiled_pmids": len(pmids),
         "compiled_other_identifiers": len(identifiers),

@@ -139,13 +139,21 @@ dialog.addEventListener('click',ev=>{if(ev.target===dialog){
 }});
 function openSystem(d){
  const name=tracks[state.track].label;
- show('System results',`<div class="profile">${logo(d)}<div><h4>${d.model}</h4><p>${d.web_harness} · ${isOpen(d)?'Open weights':'Closed weights'}</p></div></div>
+ const tierLabel=d.evaluation_tier==='official_frozen'?'Official · Frozen Judge':'Self-reported';
+ const judgeNote=d.judge_protocol||'gpt-6.2-sol (medium, single-pass dual-lens)';
+ const aJudged=d.A_mech_judged27!=null?d.A_mech_judged27:d.A_mech_entries27;
+ const bpNote=d.BPNT1_mech_status==='missing_submission_filled_zero'
+  ?'<p>BPNT1 has no valid web submission for this system and contributes zero under full-denominator scoring.</p>'
+  :(d.BPNT1_mech_status==='unjudged_zero_ranking_filled_zero'
+    ?'<p>BPNT1 scored 0.0 on web ranking and contributes 0.0 under full-denominator scoring without a separate judge trace (26/27 Bench A formal judge traces).</p>'
+    :'');
+ show('System results',`<div class="profile">${logo(d)}<div><h4>${d.model}</h4><p>${d.web_harness} · ${isOpen(d)?'Open weights':'Closed weights'} · ${tierLabel}</p></div></div>
  <div class="comp-head"><strong>${name}</strong><label class="select">
  <select id="compare" aria-label="Compare with another system"><option value="">Compare with…</option>${systems(null,d.rank)}</select>${icon('chev')}</label></div>
  <div id="comparison" aria-live="polite"></div>
- <details class="coverage"><summary>Coverage and uncertainty</summary><p>${d.model} has ${d.Web_valid71}/71 valid web rankings, ${d.CB_valid71}/71 valid closed-book rankings and ${d.Joint_matched65}/65 matched ranking and mechanism scores. ${d.T2_scored_pairs59} of 59 contrastive pairs have recorded scores.</p>
+ <details class="coverage"><summary>Coverage, protocol &amp; uncertainty</summary><p><strong>Protocol:</strong> LiveGeneBench ${d.benchmark_version||'v2.3'} · ${tierLabel} (${judgeNote}).</p><p>${d.model} has ${d.Web_valid71}/71 valid web rankings, ${d.CB_valid71}/71 valid closed-book rankings, ${aJudged}/27 formally judged Bench A mechanism runs, and ${d.T2_scored_pairs59}/59 Turn-2 contrastive pairs.</p>
  <p>The 95% bootstrap interval for the overall joint score is ${d.joint65_lo.toFixed(4)}–${d.joint65_hi.toFixed(4)}. The paper resamples tasks 10,000 times.</p>
- ${['Opus-5.5-high','HY4-high'].includes(d.model)?'<p>The BPNT1 question has no scorable ranking for this system. It contributes zero.</p>':''}</details>
+ ${bpNote}</details>
  <button id="breakdown" class="link">See failure breakdown ${icon('arrow')}</button>`);
  function compare(other) {
   const models=other?[d,other]:[d];
