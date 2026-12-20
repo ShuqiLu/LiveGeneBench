@@ -23,6 +23,15 @@ function logo(d) {
   return `<img class="logo" width="22" height="22" alt="" src="assets/icons/${type}.svg">`;
 }
 const isOpen = d=>['qwen4-35b','qwen3.8','qwen3.6','gpt-oss','gemma'].some(n=>d.model.toLowerCase().startsWith(n));
+// The overview always shows the published overall ranks, independent of
+// any track, metric or sort order selected in the detailed leaderboard.
+const leading=SYSTEMS.slice().sort((a,b)=>a.rank-b.rank).slice(0,5);
+$('.first-five tbody').innerHTML=leading.map(d=>`<tr>
+ <th scope="row"><span>${d.rank}</span>${logo(d)}${d.model}</th>
+ <td><div><i aria-hidden="true" style="width:${d.Joint65/leading[0].Joint65*100}%"></i></div>${format(d.Joint65,0)}</td>
+ <td>${format(d.PassRate65,1)}</td>
+</tr>`).join('');
+
 // Only the track-specific web ranking columns have comparable baselines (Table 2/3).
 const baselines={a:.0484,b:.3823};
 const params=new URLSearchParams(location.search);

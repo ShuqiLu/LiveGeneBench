@@ -175,41 +175,35 @@ $$('.paper-figure').forEach(button=>button.onclick=()=>{
  };
 });
 
-// Only attach the media source on demand. The link also works without JavaScript.
+// Defer the MP4 until the viewer presses play. Keep a normal link for no-JS use.
 (()=>{
- const film=$('#film'),player=film.querySelector('video'),watch=$('#watch');
- const status=$('#film-status'),caption=status.textContent;
- let source;
+ const player=$('#film video'),watch=$('#watch'),status=$('#film-status');
  async function filmSource(){
-   // SimpleHTTPServer ignores byte ranges, so its streamed URL can't seek in
-   // Chromium. Cache a seekable object URL for the lifetime of this preview.
+   // A local Python preview server can ignore byte ranges. A blob gives
+   // the player a seekable source even when that server responds with 200.
    if(!['localhost','127.0.0.1','[::1]'].includes(location.hostname))return watch.href;
    const response=await fetch(watch.href,{headers:{Range:'bytes=0-0'}});
    if(response.status!==200)return watch.href;
    return URL.createObjectURL(await response.blob());
  }
  watch.onclick=async e=>{
-   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!film.showModal)return;
+   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
    e.preventDefault();
-   status.textContent=caption;
-   film.showModal();
-   if(!player.hasAttribute('src')){
-     status.textContent='Loading film…';
-     player.poster='assets/film/poster.jpg';
-     source??=filmSource().catch(()=>watch.href);
-     player.src=await source;
-     status.textContent=caption;
+   if(watch.hasAttribute('aria-busy'))return;
+   watch.setAttribute('aria-busy','true');
+   status.textContent='Loading film…';
+   player.poster=watch.querySelector('img').src;
+   player.src=await filmSource().catch(()=>watch.href);
+   watch.hidden=true;
+   player.hidden=false;
+   status.textContent='';
+   const box=player.getBoundingClientRect();
+   if(!document.hidden && box.bottom>0 && box.top<innerHeight){
+     if(document.activeElement===document.body||document.activeElement===watch)player.focus({preventScroll:true});
+     player.play().catch(()=>{ /* Native controls remain available if autoplay is blocked. */ });
    }
-   if(!film.open)return;
-   player.play().catch(()=>{
-     if(film.open)status.textContent=player.error?'Playback unavailable. Download the MP4 above.':'Press play to start.';
-   });
  };
- film.querySelector('button').onclick=()=>film.close();
- film.querySelector('a[href="#case-study"]').onclick=()=>film.close();
- film.addEventListener('click',e=>{if(e.target===film)film.close()});
- film.addEventListener('close',()=>{
-   player.pause();
-   if(player.readyState)player.currentTime=0;
+ player.addEventListener('error',()=>{
+   status.innerHTML='<a href="assets/film/LiveGeneBench.mp4" download>Download the film (MP4)</a>';
  });
 })();
