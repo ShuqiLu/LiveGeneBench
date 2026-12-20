@@ -255,6 +255,11 @@ def serve_stdio(gw: Gateway, audit_log: Path) -> None:
                     q = args.get("query", "")
                     lim = int(args.get("limit", 5))
                     out = gw.search(q, limit=lim)
+                    admitted_ids = [
+                        str(r["artifact_id"])
+                        for r in (out.get("results") or [])
+                        if isinstance(r, dict) and r.get("status") == "allowed" and r.get("artifact_id")
+                    ]
                     _append_audit(
                         audit_log,
                         {
@@ -262,7 +267,8 @@ def serve_stdio(gw: Gateway, audit_log: Path) -> None:
                             "query": q,
                             "limit": lim,
                             "status": out.get("status"),
-                            "allowed_count": len(out.get("results", [])),
+                            "allowed_count": len(admitted_ids),
+                            "artifact_ids": admitted_ids,
                             "blocked_count": out.get("blocked_count", 0),
                             "unavailable_count": out.get("unavailable_count", 0),
                             "reason": out.get("reason"),
