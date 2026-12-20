@@ -174,3 +174,42 @@ $$('.paper-figure').forEach(button=>button.onclick=()=>{
    viewport.scrollTo(0,0);
  };
 });
+
+// Only attach the media source on demand. The link also works without JavaScript.
+(()=>{
+ const film=$('#film'),player=film.querySelector('video'),watch=$('#watch');
+ const status=$('#film-status'),caption=status.textContent;
+ let source;
+ async function filmSource(){
+   // SimpleHTTPServer ignores byte ranges, so its streamed URL can't seek in
+   // Chromium. Cache a seekable object URL for the lifetime of this preview.
+   if(!['localhost','127.0.0.1','[::1]'].includes(location.hostname))return watch.href;
+   const response=await fetch(watch.href,{headers:{Range:'bytes=0-0'}});
+   if(response.status!==200)return watch.href;
+   return URL.createObjectURL(await response.blob());
+ }
+ watch.onclick=async e=>{
+   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!film.showModal)return;
+   e.preventDefault();
+   status.textContent=caption;
+   film.showModal();
+   if(!player.hasAttribute('src')){
+     status.textContent='Loading film…';
+     player.poster='assets/film/poster.jpg';
+     source??=filmSource().catch(()=>watch.href);
+     player.src=await source;
+     status.textContent=caption;
+   }
+   if(!film.open)return;
+   player.play().catch(()=>{
+     if(film.open)status.textContent=player.error?'Playback unavailable. Download the MP4 above.':'Press play to start.';
+   });
+ };
+ film.querySelector('button').onclick=()=>film.close();
+ film.querySelector('a[href="#case-study"]').onclick=()=>film.close();
+ film.addEventListener('click',e=>{if(e.target===film)film.close()});
+ film.addEventListener('close',()=>{
+   player.pause();
+   if(player.readyState)player.currentTime=0;
+ });
+})();

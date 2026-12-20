@@ -72,7 +72,7 @@
           <h1 id="title">Can AI rediscover<br><em>the future?</em></h1>
           <p>LiveGeneBench tests whether AI agents can use historical evidence to identify disease genes and explain their effects.</p>
           <div class="actions">
-            <a class="btn filled" href="#case-study">Explore the case <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="btn filled" id="watch" href="assets/film/LiveGeneBench.mp4" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4 20 12 6 20Z"/></svg>Watch film <span>1:00</span></a>
             <a class="btn outline" href="#leaderboard"><svg aria-hidden="true"><use href="#chart"/></svg>Leaderboard</a>
           </div>
           <div class="resources">
@@ -81,7 +81,6 @@
             <a href="https://huggingface.co/datasets/ShuqiLu/LiveGeneBench" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#db"/></svg>Dataset</a>
           </div>
         </div>
-        <!-- The case artwork doubles as the poster when a film is available. -->
         <a class="landscape" href="#case-study" aria-label="Explore the chromosome 12 signal in the interactive case study">
           <canvas aria-hidden="true"></canvas>
           <span class="peak"><i></i><span>Chr 12 <small>rs200138614</small></span></span>
@@ -367,6 +366,20 @@
   <div class="identity"><a class="brand" href="#overview"><img src="assets/mark.svg" alt="" width="29" height="29">LiveGeneBench</a><span>Bio-DeepResearch Team · Beijing Academy of Artificial Intelligence</span></div>
   <div class="footer-links"><a href="LiveGeneBench.pdf" target="_blank" rel="noopener">Paper</a><a href="https://github.com/ShuqiLu/LiveGeneBench" target="_blank" rel="noopener">GitHub</a><a href="https://huggingface.co/datasets/ShuqiLu/LiveGeneBench" target="_blank" rel="noopener">Dataset</a><a href="data/LiveGeneBench-v2.3.csv" download>Results CSV</a><button data-cite>Cite</button><a class="circle top" href="#overview" aria-label="Back to top"><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
 </div></footer>
+<dialog id="film" aria-labelledby="film-title">
+  <div class="film-bar">
+    <h3 id="film-title">LiveGeneBench</h3>
+    <a class="link" href="assets/film/LiveGeneBench.mp4" download>MP4 <svg aria-hidden="true"><use href="#download"/></svg></a>
+    <button class="circle" aria-label="Close film" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <video width="1920" height="1080" controls playsinline preload="none" aria-label="Can AI rediscover the future? One-minute film with music and English on-screen text.">
+    <track label="简体中文" kind="subtitles" srclang="zh-Hans" src="assets/film/zh.vtt">
+  </video>
+  <div class="film-bar">
+    <span id="film-status" role="status">Music · English titles</span>
+    <a href="#case-study" class="link">Explore the case <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
+</dialog>
 <dialog id="modal" aria-labelledby="dialog-title">
   <div class="dialoghead"><h3 id="dialog-title"></h3><button class="circle" id="dismiss" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
   <div id="dialog-content"></div>

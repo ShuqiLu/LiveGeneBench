@@ -905,3 +905,27 @@ dialog.figure-dialog{width:min(1000px,100% - 24px);max-height:94dvh;border-radiu
  .paper-figure span,#figures a,.figure-actions .link{font-size:13px;gap:5px}
  .figure-dialog #dialog-content{padding-inline:12px}
 }
+
+/* The film is loaded only when opened. */
+#watch span{font-size:.85em;font-variant-numeric:tabular-nums;border-left:1px solid #ffffff63;padding-left:.65em}
+#watch svg{width:1em;height:1em}
+#watch:hover svg{transform:scale(1.12)}
+#film{width:min(1240px,96vw,calc((95dvh - 116px) * 16 / 9));max-width:none;max-height:97dvh;background:#040e20;color:white;border-radius:18px}
+#film::backdrop{background:#030a17cd}
+#film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#020916}
+.film-bar{display:flex;align-items:center;gap:18px;min-height:55px;padding:6px 18px;color:#b7c7e3;font-size:14px}
+.film-bar h3{font-size:19px;color:white;margin-right:auto}
+.film-bar .link{color:#9bd6ff;flex:none}
+.film-bar .circle:hover{background:#182d4e}
+.film-bar:last-child{justify-content:space-between}
+@media(max-width:600px){
+ #film{border-radius:12px}
+ .film-bar{padding-inline:10px;gap:6px;font-size:12px}
+ .film-bar h3{font-size:16px}
+ .film-bar .link{font-size:12px;gap:4px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #film{width:min(94vw,calc((96dvh - 48px) * 16 / 9))}
+ .film-bar{min-height:44px;padding-block:0}
+ .film-bar:last-child{display:none}
+}

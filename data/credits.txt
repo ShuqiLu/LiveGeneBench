@@ -16,3 +16,10 @@ Nature (2021). https://doi.org/10.1038/s41586-021-03819-2
 
 Typeface supplied under the SIL Open Font License in assets/fonts/OFL.txt.
 Provider icons from LobeHub Icons v1.107.0 under assets/icons/LICENSE.txt.
+
+LiveGeneBench film (60 seconds)
+The opening cell, DNA, protein and ligand sequences illustrate a research
+vision. These are animated concepts, not molecular dynamics simulations or
+evidence that a compound binds LGR5. The case replay uses the same example
+data and adapted AlphaFold prediction credited above. The result graphics
+use LiveGeneBench v2.3. The instrumental score was synthesized for this film.
