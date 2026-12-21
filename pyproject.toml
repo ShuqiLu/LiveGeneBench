@@ -19,8 +19,8 @@ authors = [
   { name = "Si Cheng" },
   { name = "Rong Liu" },
   { name = "Minghui Jiang" },
-  { name = "Qiwei Ye" },
   { name = "Hongteng Xu" },
+  { name = "Qiwei Ye" },
   { name = "Zheng Liu" },
 ]
 keywords = ["benchmark", "human-genetics", "gwas", "variant-to-function", "ai-agents", "bioinformatics"]
