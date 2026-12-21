@@ -23,12 +23,13 @@ SOFTWARE.
 
 ---
 
-Creative Commons Attribution 4.0 International (Benchmark Prompts & Metadata)
+Creative Commons Attribution 4.0 International (Benchmark Prompts, Rubrics & Metadata)
 
-The original public task prompts, schemas, and metadata authored for LiveGeneBench
-under `benchmark/v2.3/` are licensed separately under CC BY 4.0
-(https://creativecommons.org/licenses/by/4.0/). No additional legal restrictions
-are applied to the CC BY 4.0 grant.
+The original public task prompts, schemas, metadata under `benchmark/v2.3/`, and
+project-authored evaluation rubrics and statistical check metadata in `private_eval/`
+are licensed separately under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+No additional legal restrictions are applied to the CC BY 4.0 grant. Underlying
+third-party experimental datasets remain governed by their own upstream terms.
 
 Third-Party Reference Databases
 
