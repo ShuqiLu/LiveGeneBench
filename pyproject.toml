@@ -38,10 +38,10 @@ classifiers = [
 dependencies = []
 
 [project.optional-dependencies]
-download = ["huggingface_hub>=0.23.0"]
+download = ["huggingface_hub>=0.34.0"]
 judge = ["openai>=1.30.0"]
 validate = ["jsonschema>=4.20.0"]
-all = ["huggingface_hub>=0.23.0", "openai>=1.30.0", "jsonschema>=4.20.0"]
+all = ["huggingface_hub>=0.34.0", "openai>=1.30.0", "jsonschema>=4.20.0"]
 dev = ["pytest>=8.0.0", "jsonschema>=4.20.0"]
 
 [project.urls]
