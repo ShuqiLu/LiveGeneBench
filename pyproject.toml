@@ -11,11 +11,14 @@ license = { file = "LICENSE" }
 requires-python = ">=3.10"
 authors = [
   { name = "Shuqi Lu" },
+  { name = "Hongwang Xiao" },
+  { name = "Hui Wang" },
   { name = "Haotian Liu" },
   { name = "Angxiao Yue" },
-  { name = "Hui Wang" },
-  { name = "Hongwang Xiao" },
   { name = "Chaofan Li" },
+  { name = "Si Cheng" },
+  { name = "Rong Liu" },
+  { name = "Minghui Jiang" },
   { name = "Qiwei Ye" },
   { name = "Hongteng Xu" },
   { name = "Zheng Liu" },
