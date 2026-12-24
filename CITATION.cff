@@ -7,6 +7,10 @@ date-released: "2026-12-20"
 license: MIT
 repository-code: "https://github.com/ShuqiLu/LiveGeneBench"
 url: "https://shuqilu.github.io/LiveGeneBench/"
+identifiers:
+  - type: url
+    value: "https://arxiv.org/abs/2612.34691"
+    description: "arXiv preprint arXiv:2612.34691"
 authors:
   - family-names: "Lu"
     given-names: "Shuqi"
